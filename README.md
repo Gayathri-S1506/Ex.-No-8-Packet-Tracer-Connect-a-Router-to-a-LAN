@@ -1,22 +1,19 @@
 # Ex. No: 8   Packet Tracer: Connect a Router to a LAN
-# Date: ___________
-________________________________________<br>
+# Date: 26-11-2026
 # Objective
 Configure and verify router LAN/WAN interfaces in Cisco Packet Tracer and test end-to-end connectivity.<br>
 •	Display key router information (interfaces, status, routing table).<br>
 •	Configure IPv4 addresses and descriptions on R1 and R2 interfaces.<br>
 •	Bring interfaces up and verify with show commands and pings. <br>
-________________________________________<br>
 # Apparatus / Tools Required
 •	Cisco Packet Tracer<br>
 •	2 Routers (R1, R2 — 2911 or equivalent)<br>
 •	2 Switches (S1, S2)<br>
 •	4 PCs (PC1–PC4) with NICs<br>
 •	Copper straight-through cables for LAN links; Serial DCE/DTE cable for WAN link <br>
-________________________________________<br>
 # Network Topology Diagram
 (Insert your Packet Tracer screenshot showing R1—S1—PC1/PC2 and R2—S2—PC3/PC4, plus R1–R2 Serial link S0/0/0.)<br>
-________________________________________<br>
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 13 30 PM" src="https://github.com/user-attachments/assets/0618dd0c-427f-47e7-ae7d-6806d8bab98a" />
 Addressing Table (from activity)<br>
 Device	Interface	IP Address	Subnet Mask	Default Gateway<br>
 R1	G0/0	192.168.10.1	255.255.255.0	—<br>
@@ -30,7 +27,6 @@ PC2	NIC	192.168.11.10	255.255.255.0	192.168.11.1<br>
 PC3	NIC	10.1.1.10	255.255.255.0	10.1.1.1<br>
 PC4	NIC	10.1.2.10	255.255.255.0	10.1.2.1<br>
 Note (per activity): Console password = cisco; Privileged EXEC password = class. <br>
-________________________________________<br>
 # Procedure
 # Part 1: Display Router Information (R1 shown; repeat on R2)
 1.	Click R1 → CLI. If prompted, use console password cisco, then enable and password class. <br>
@@ -48,7 +44,6 @@ o	Count Serial and Ethernet ports, and check their status (up/down). <br>
 10.	Display routing table:<br>
 11.	R1# show ip route<br>
 o	Identify C (connected) and any dynamic routes; note how unknown networks are handled. <br>
-________________________________________<br>
 # Part 2: Configure Router Interfaces
 R1 – LAN Interfaces<br>
 1.	Enter global config: R1# configure terminal<br>
@@ -88,7 +83,6 @@ Save to NVRAM (both routers)<br>
 R1# copy running-config startup-config<br>
 R2# copy running-config startup-config<br>
 (Short form allowed: wr.) <br>
-________________________________________<br>
 # Part 3: Verification & Testing<br>
 1.	Quick interface check (both routers)<br>
 2.	R1# show ip interface brief<br>
@@ -102,20 +96,21 @@ o	Count C (connected) and any dynamic routes; total should align with the number
 o	From PC1, ping PC4.<br>
 o	From R2, ping PC2.<br>
 o	You should also be able to ping all active router interfaces from the PCs. (Switches are not configured for management; you won’t ping them.) <br>
-________________________________________<br>
 # Commands Used (summary)
 •	Mode/navigation: enable, configure terminal, end<br>
 •	Interface config: interface g0/0 | g0/1 | s0/0/0, ip address A.B.C.D M.M.M.M, description ..., no shutdown<br>
 •	DCE timing (if applicable): clock rate 64000<br>
 •	Show/verify: show interfaces, show interfaces serial 0/0/0, show interfaces g0/0, show ip interface brief, show ip route<br>
 •	Save: copy running-config startup-config / wr <br>
-________________________________________<br>
 # Output (Attach Screenshots)
 •	show ip interface brief on R1 and R2 (after configuration)<br>
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 17 55 PM" src="https://github.com/user-attachments/assets/3c62af05-79a8-46db-9513-5eef42b92774" />
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 18 18 PM" src="https://github.com/user-attachments/assets/e2c91254-c2e2-4d5e-93fe-285cb4e135c0" />
 •	show ip route on R1 and R2<br>
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 20 00 PM" src="https://github.com/user-attachments/assets/6d71b34c-5434-4898-aea3-e18cc2839ad6" />
 •	Successful ping PC1 → PC4; R2 → PC2<br>
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 19 10 PM" src="https://github.com/user-attachments/assets/5541cb3d-8263-4c8d-b33e-49bd68ed30bc" />
 •	Interface up messages after no shutdown on each link <br>
-________________________________________<br>
+<img width="1600" height="1000" alt="WhatsApp Image 2026-11-26 at 4 20 26 PM" src="https://github.com/user-attachments/assets/8c5247dc-2ef7-431e-822a-89545aec598e" />
 # Result
 R1 and R2 were configured with correct IPv4 addresses and interface descriptions, links were brought up, routing tables showed connected networks, and end-to-end connectivity between PCs across the WAN link was verified using pings. The configurations were saved to NVRAM for persistence.<br>
-
